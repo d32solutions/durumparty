@@ -1,0 +1,80 @@
+:root {
+  --ink: #FFF8F0;
+  --soft: #CDBFE6;
+  --gold: #FFC93C;
+  --orange: #FF9A2A;
+  --pink: #FF7DB0;
+  --plum: #2C1D57;
+  --plum2: #3A2770;
+  --edge: #5B44A0;
+  --bg: #1B1038;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--gold); }
+
+/* En-tête : le jardin de nuit du jeu, le logo et Durum */
+.hero {
+  text-align: center;
+  padding: 28px 16px 36px;
+  background: linear-gradient(180deg, rgba(27,16,56,.25), rgba(27,16,56,.92)), url("img/bg.jpg") center 30% / cover;
+  border-bottom: 3px dashed var(--gold);
+}
+.hero .logo { width: min(460px, 86vw); height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 10px 22px rgba(0,0,0,.55)); }
+.hero .durum { width: min(170px, 40vw); height: auto; display: block; margin: 4px auto 0; filter: drop-shadow(0 10px 18px rgba(0,0,0,.5)); }
+.hero h1 { margin: 6px 0 0; font: 900 28px/1.2 "Nunito", sans-serif; color: var(--gold); text-shadow: 0 3px 0 rgba(0,0,0,.45); }
+.hero p { margin: 8px auto 0; max-width: 580px; color: #F1E9FF; }
+.hero.small { padding: 18px 16px 22px; }
+.hero.small .logo { width: min(280px, 70vw); }
+
+nav.top { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+nav.top a, .lang-switch button, .badge {
+  font: inherit; font-size: 15px; font-weight: 800;
+  color: #3A1B05; background: linear-gradient(180deg, #FFD36A, #FF9A2A);
+  border: 2px solid #3A1B05; border-radius: 999px; padding: 7px 18px;
+  text-decoration: none; cursor: pointer;
+}
+nav.top a.ghost { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.4); }
+.badge { display: inline-block; margin-top: 16px; background: linear-gradient(180deg, #FF9BC6, #E2508E); color: #fff; border-color: #5A1233; text-shadow: 0 1px 0 #5A1233; }
+.lang-switch { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.lang-switch button { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.4); }
+.lang-switch button[aria-pressed="true"] { background: linear-gradient(180deg, #FFD36A, #FF9A2A); color: #3A1B05; border-color: #3A1B05; }
+
+main { max-width: 840px; margin: 0 auto; padding: 26px 16px 40px; }
+.card {
+  background: linear-gradient(180deg, var(--plum2), var(--plum));
+  border: 2px dashed var(--edge);
+  border-radius: 22px;
+  padding: 22px 22px 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08);
+}
+h2 { margin: 0 0 6px; font: 900 25px/1.25 "Nunito", sans-serif; color: #fff; }
+h3 { margin: 22px 0 6px; font-size: 18px; font-weight: 800; color: var(--gold); }
+p, li { color: #EDE5FA; }
+.muted { color: var(--soft); font-size: 15px; }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+.features li { background: rgba(0,0,0,.22); border: 1px solid var(--edge); border-radius: 16px; padding: 12px 14px; }
+.features b { display: block; color: var(--gold); }
+
+.mail {
+  display: inline-block; margin: 6px 0 14px;
+  background: linear-gradient(180deg, #FF9BC6, #E2508E); color: #fff; text-decoration: none;
+  border: 2px solid #5A1233; border-radius: 999px; padding: 10px 22px; font-weight: 800;
+  text-shadow: 0 1px 0 #5A1233;
+}
+
+footer { text-align: center; padding: 10px 16px 40px; color: var(--soft); font-size: 14px; }
+footer a { margin: 0 6px; }
+
+/* Langue : seule la langue choisie est visible quand le JavaScript tourne. */
+.js [data-lang] { display: none; }
+.js [data-lang].on { display: block; }
+.js span[data-lang].on { display: inline; }
